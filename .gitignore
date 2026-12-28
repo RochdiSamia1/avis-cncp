@@ -1,0 +1,14 @@
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+Data/2_bronze/
+Data/3_silver/
+Data/4_gold/
+~$*
+*.tmp
+# PDF des avis : environ 290 Mo, à copier à la main (voir README)
+Data/1_sources/avis_pdf/
+# Anciens dossiers, remplacés par pipeline/ et Data/1_sources/
+ETL/
+Data/PDF_CNCP/
+Data/test_pdf/

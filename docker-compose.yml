@@ -1,0 +1,28 @@
+# Application :        docker compose up --build -d     puis http://localhost:8080
+# Mise à jour (ETL) :  docker compose run --build --rm etl
+name: avis-cncp
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:8080:5000" # accessible depuis cet ordinateur seulement
+    volumes:
+      - ./Data:/app/Data:ro # l'application ne peut pas modifier les données…
+      - ./Data/1_sources/corrections:/app/Data/1_sources/corrections # … sauf les sens vérifiés sur le site
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/api/sante')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+
+  etl:
+    build:
+      context: .
+      target: etl
+    volumes:
+      - ./Data:/app/Data
+    profiles: ["etl"] # ne démarre que sur demande
